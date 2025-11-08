@@ -70,21 +70,23 @@ namespace AdvancedSimulationSpeed
         {
             return new Dictionary<string, string>
             {
-                { settings.GetSettingsLocaleID(), "AdvancedSimulationSpeed" },
+                { settings.GetSettingsLocaleID(), "Advanced Simulation Speed" },
                 { settings.GetOptionTabLocaleID(Setting.mainSection), "Main" },
 
                 { settings.GetOptionGroupLocaleID(Setting.controlGroup), "Controls" },
                 { settings.GetOptionGroupLocaleID(Setting.otherGroup), "Other" },
                 
                 { settings.GetOptionLabelLocaleID(nameof(Setting.Type)), "Type" },
-                { settings.GetOptionDescLocaleID(nameof(Setting.Type)), "Type of simulation speed (Doubled/half if less than one, Fixed so it will stay constant, or just for display only" },
+                { settings.GetOptionDescLocaleID(nameof(Setting.Type)), "Type of simulation speed (Doubled/half if less than one, Fixed so it will stay constant, or just for display only)" },
                 { settings.GetOptionLabelLocaleID(nameof(Setting.Step)), "Step Increment" },
                 { settings.GetOptionDescLocaleID(nameof(Setting.Step)), "Step increment for simulation speed (Only used if type is fixed)" },
-                { settings.GetOptionLabelLocaleID(nameof(Setting.ActualSpeed)), "Actual Speed" },
-                { settings.GetOptionDescLocaleID(nameof(Setting.ActualSpeed)), "Shows Actual simulation speed of the game otherwise known as smoothed speed" },
+                { settings.GetOptionLabelLocaleID(nameof(Setting.ActualSpeed)), "Smooth Speed" },
+                { settings.GetOptionDescLocaleID(nameof(Setting.ActualSpeed)), "Shows smooth simulation speed of the game" },
                 
+                { settings.GetOptionLabelLocaleID(nameof(Setting.Reset)), "Reset" },
+                { settings.GetOptionDescLocaleID(nameof(Setting.Reset)), "Reset to default settings" },
 
-                { settings.GetEnumValueLocaleID(Type.Doubled), "Doubled" },
+                { settings.GetEnumValueLocaleID(Type.Doubled), "Doubled/Halved" },
                 { settings.GetEnumValueLocaleID(Type.Fixed), "Fixed" },
                 { settings.GetEnumValueLocaleID(Type.Display), "Display" },
             };

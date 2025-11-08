@@ -5,6 +5,7 @@ import { time } from "cs2/bindings";
 import { getModuleComponent, getModuleClasses } from "../mods/utils/utils";
 import styles from "./simSpeedComponent.module.scss";
 import mod from "../../mod.json";
+import classNames from "classnames";
 
 const toolbarFieldPath =
   "game-ui/game/components/toolbar/components/field/field.tsx";
@@ -41,7 +42,7 @@ export const AdvancedTimeControls: ModuleRegistryExtend =
       <>
         <Button
           focusKey="ADVANCED_SIMULATION_SPEEED_PREV_SPEED"
-          className={`${styles.button} ${styles["button--left"]}`}
+          className={classNames(styles.button, styles.buttonLeft)}
           onSelect={prevSpeed}
         >
           <Icon
@@ -54,7 +55,7 @@ export const AdvancedTimeControls: ModuleRegistryExtend =
       </>
     );
     const center = (
-      <div className={styles["center-box"]}>
+      <div className={styles.centerBox}>
         <span>{selectedSpeed}x</span>
         {displayActualSpeed && <span>({actualSpeed.toFixed(6)})</span>}
       </div>
@@ -64,7 +65,7 @@ export const AdvancedTimeControls: ModuleRegistryExtend =
         <Divider />
         <Button
           focusKey="ADVANCED_SIMULATION_SPEEED_NEXT_SPEED"
-          className={`${styles.button} ${styles["button--right"]}`}
+          className={classNames(styles.button, styles.buttonRight)}
           onSelect={nextSpeed}
         >
           <Icon
@@ -78,9 +79,7 @@ export const AdvancedTimeControls: ModuleRegistryExtend =
     return (
       <>
         <Component {...otherProps}>{children}</Component>
-        <div
-          className={`${fieldStyles.field} ${styles["advanced-time-controls"]} ${paused ? styles.paused : ""}`}
-        >
+        <div className={classNames(fieldStyles.field, styles.simSpeedControls, {[styles.paused]: paused})}>
           {!displayOnlyMode && left}
           {center}
           {!displayOnlyMode && right}

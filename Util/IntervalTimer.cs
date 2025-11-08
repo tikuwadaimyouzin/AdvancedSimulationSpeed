@@ -4,41 +4,67 @@ namespace AdvancedSimulationSpeed.Util
 {
     public class IntervalTimer
     {
-        public float Duration { get; private set; }
-        public float Elapsed { get; private set; }
-        public Action Action { get; }
+        private float _duration;
+        private float _elapsed;
+        private Action _action;
+        private bool _isRunning;
 
-        public IntervalTimer(Action action) : this(1, 0, action) { }
-        public IntervalTimer(float duration, Action action) : this(duration, 0, action) { }
-        public IntervalTimer(float duration, float elapsed, Action action)
+        public float Duration => _duration;
+        public float Elapsed => _elapsed;
+        public bool IsRunning => _isRunning;
+        public float Progress => _duration > 0 ? Math.Clamp(_elapsed / _duration, 0, 1) : 0;
+
+        private IntervalTimer(float duration, Action action)
         {
-            Duration = duration;
-            Elapsed = elapsed;
-            Action = action;
+            _duration = duration;
+            _action = action;
+            _isRunning = true;
         }
 
-        public static IntervalTimer BySeconds(float durationSec, Action action) => new(durationSec, action);
-        public static IntervalTimer ByMilliSeconds(float durationMilliSec, Action action) => BySeconds(durationMilliSec / 1000f, action);
+        public static IntervalTimer Every(float seconds, Action action) 
+            => new(seconds, action);
 
-        public void Reset()
+        public static IntervalTimer EveryMilliseconds(float milliseconds, Action action) 
+            => new(milliseconds / 1000f, action);
+
+        public IntervalTimer StartPaused()
         {
-            Elapsed = 0;
+            _isRunning = false;
+            return this;
         }
 
-        public void InvokeAction() {
-            Elapsed = 0;
-            Action();
+        public void Start() => _isRunning = true;
+        public void Stop() => _isRunning = false;
+        public void Reset() => _elapsed = 0;
+        
+        public void Restart()
+        {
+            Reset();
+            Start();
         }
 
-        public void Update(float delta)
+        public void Trigger()
         {
-            Elapsed += delta;
-            
-            if (Elapsed >= Duration)
+            _elapsed = 0;
+            _action?.Invoke();
+        }
+
+        public void Update(float deltaTime)
+        {
+            if (!_isRunning) return;
+
+            _elapsed += deltaTime;
+
+            if (_elapsed >= _duration)
             {
-                InvokeAction();
+                Trigger();
             }
         }
 
+        public IntervalTimer WithDuration(float seconds)
+        {
+            _duration = seconds;
+            return this;
+        }
     }
 }

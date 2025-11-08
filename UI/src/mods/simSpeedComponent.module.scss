@@ -1,4 +1,4 @@
-.advanced-time-controls {
+.simSpeedControls {
   --iconHeight: 19rem;
   --iconWidth: 19rem;
   --iconColor: var(--accentColorNormal);
@@ -27,12 +27,12 @@
   background-color: var(--toolbarFieldColor);
   border: none;
 
-  &--left {
+  &Left {
     border-top-left-radius: var(--toolbarFieldRadius);
     border-bottom-left-radius: var(--toolbarFieldRadius);
   }
 
-  &--right {
+  &Right {
     border-top-right-radius: var(--toolbarFieldRadius);
     border-bottom-right-radius: var(--toolbarFieldRadius);
   }

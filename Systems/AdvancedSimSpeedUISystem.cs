@@ -11,9 +11,9 @@ namespace AdvancedSimulationSpeed.Systems
     public partial class AdvancedSimSpeedUISystem : ExtendedUISystemBase
     {
         private IntervalTimer _IntervalTimer;
-        private ValueBinding<float> _actualSpeed;
-        private ValueBinding<bool> _displayActualSpeed;
-        private ValueBinding<bool> _displayOnlyMode;
+        private ValueBindingHelper<float> _actualSpeed;
+        private ValueBindingHelper<bool> _displayActualSpeed;
+        private ValueBindingHelper<bool> _displayOnlyMode;
 
         private SimulationSystem _simulationSystem;
 
@@ -23,8 +23,6 @@ namespace AdvancedSimulationSpeed.Systems
             set => _simulationSystem.selectedSpeed = value;
         }
 
-        public string BindGroupName => Mod.modName;
-
         private float GetActualSpeed() => _simulationSystem.smoothSpeed;
         private float GetSelectedSpeed() => _simulationSystem.selectedSpeed;
 
@@ -33,7 +31,7 @@ namespace AdvancedSimulationSpeed.Systems
 
         private void Refresh()
         {
-            _IntervalTimer.InvokeAction();
+            _IntervalTimer.Trigger();
         }
 
         protected override void OnCreate()
@@ -41,22 +39,20 @@ namespace AdvancedSimulationSpeed.Systems
             base.OnCreate();
 
             _simulationSystem = World.GetOrCreateSystemManaged<SimulationSystem>();
-
             Mod.setting.onSettingsApplied += (Game.Settings.Setting setting) =>
             {
-                _displayActualSpeed.Update(DisplayActualSpeed);
-                _displayOnlyMode.Update(DisplayOnlyMode);
+                _displayActualSpeed.Value =(DisplayActualSpeed);
+                _displayOnlyMode.Value = (DisplayOnlyMode);
             };
+            CreateBinding("selectedSpeed", GetSelectedSpeed);
+            _displayActualSpeed = CreateBinding("displayActualSpeed", DisplayActualSpeed);
+            _displayOnlyMode = CreateBinding("displayOnlyMode", DisplayOnlyMode);
+            _actualSpeed = CreateBinding("actualSpeed", GetActualSpeed());
+            _IntervalTimer = IntervalTimer.EveryMilliseconds(500, () => _actualSpeed.Value = GetActualSpeed());
 
-            AddUpdateBinding(new GetterValueBinding<float>(BindGroupName, "selectedSpeed", GetSelectedSpeed));
-            AddBinding(_displayActualSpeed = new ValueBinding<bool>(BindGroupName, "displayActualSpeed", DisplayActualSpeed));
-            AddBinding(_displayOnlyMode = new ValueBinding<bool>(BindGroupName, "displayOnlyMode", DisplayOnlyMode));
-            AddBinding(_actualSpeed = new ValueBinding<float>(BindGroupName, "actualSpeed", GetActualSpeed()));
-            _IntervalTimer = IntervalTimer.ByMilliSeconds(500, () => { _actualSpeed.Update(GetActualSpeed()); });
-
-            AddBinding(new TriggerBinding(BindGroupName, "refresh", Refresh));
-            AddBinding(new TriggerBinding<float>(BindGroupName, "setSpeed", (v) => SelectedSpeed = v));
-            AddBinding(new TriggerBinding<float>(BindGroupName, "selectSpeed", (n) =>
+            CreateTrigger("refresh", _IntervalTimer.Trigger);
+            CreateTrigger<float>("setSpeed", v => SelectedSpeed = v);
+            CreateTrigger<float>("selectSpeed", n =>
             {
                 var oldSpeed = GetSelectedSpeed();
                 var newSpeed = Mod.setting.Type switch
@@ -64,8 +60,8 @@ namespace AdvancedSimulationSpeed.Systems
                     Type.Doubled => SelectedSpeed * math.pow(2, n),
                     Type.Fixed => SelectedSpeed + (n * ((oldSpeed, n) switch
                     {
-                        (_, 0) => 0, // No Change
-                        (1, > 0) => Mod.setting.Step - 1, // FixedStep Mode is 0-based step. like 1 2 4 6 8. So when value == 1, add StepValue - 1 
+                        (_, 0) => 0,
+                        (1, > 0) => Mod.setting.Step - 1,
                         (1, < 0) => Mod.setting.IfLessThanOne,
                         ( > 1, _) => Mod.setting.Step,
                         ( < 1, _) => Mod.setting.IfLessThanOne,
@@ -75,20 +71,19 @@ namespace AdvancedSimulationSpeed.Systems
                 };
                 if (math.min(oldSpeed, newSpeed) < 1 && math.max(oldSpeed, newSpeed) > 1)
                 {
-                    // Stop once at 1x speed.
                     newSpeed = 1;
                 }
                 SelectedSpeed = math.clamp(newSpeed, 0, 8);
-            }
-          ));
+            });
 
             Mod.log.Info("UISystem OnCreate Done");
         }
 
+
         protected override void OnUpdate()
         {
             _IntervalTimer.Update(World.Time.DeltaTime);
-             base.OnUpdate();
+            base.OnUpdate();
         }
     }
 }
