@@ -1,0 +1,19 @@
+{
+  "Options.SECTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod]": "高度なシミュレーション速度",
+  "Options.TAB[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Main]": "メイン",
+  "Options.GROUP[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Controls]": "操作",
+  "Options.GROUP[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.other]": "その他",
+
+  "Options.OPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.Type]": "タイプ",
+  "Options.OPTION_DESCRIPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.Type]": "シミュレーション速度のタイプ（1未満の場合は倍速/半速、固定の場合は一定、表示のみ）",
+  "Options.OPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.Step]": "ステップ増分",
+  "Options.OPTION_DESCRIPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.Step]": "シミュレーション速度のステップ増分（タイプが固定の場合のみ使用）",
+  "Options.OPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.ActualSpeed]": "スムーズ速度",
+  "Options.OPTION_DESCRIPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.ActualSpeed]": "ゲームのスムーズなシミュレーション速度を表示",
+  "Options.OPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.Reset]": "リセット",
+  "Options.OPTION_DESCRIPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.Reset]": "デフォルト設定にリセット",
+
+  "Options.AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.TYPE[Doubled]": "倍速/半速",
+  "Options.AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.TYPE[Fixed]": "固定",
+  "Options.AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.TYPE[Display]": "表示"
+}

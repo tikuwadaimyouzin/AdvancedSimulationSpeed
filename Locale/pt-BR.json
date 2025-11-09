@@ -1,0 +1,19 @@
+{
+  "Options.SECTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod]": "Velocidade de Simulação Avançada",
+  "Options.TAB[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Main]": "Principal",
+  "Options.GROUP[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Controls]": "Controles",
+  "Options.GROUP[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.other]": "Outros",
+
+  "Options.OPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.Type]": "Tipo",
+  "Options.OPTION_DESCRIPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.Type]": "Tipo de velocidade de simulação (Dobrada/metade se menor que um, Fixa para permanecer constante, ou apenas para exibição)",
+  "Options.OPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.Step]": "Incremento de Passo",
+  "Options.OPTION_DESCRIPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.Step]": "Incremento de passo para velocidade de simulação (Usado apenas se o tipo for fixo)",
+  "Options.OPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.ActualSpeed]": "Velocidade Suave",
+  "Options.OPTION_DESCRIPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.ActualSpeed]": "Mostra a velocidade de simulação suave do jogo",
+  "Options.OPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.Reset]": "Redefinir",
+  "Options.OPTION_DESCRIPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.Reset]": "Redefinir para as configurações padrão",
+
+  "Options.AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.TYPE[Doubled]": "Dobrada/Metade",
+  "Options.AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.TYPE[Fixed]": "Fixa",
+  "Options.AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.TYPE[Display]": "Exibição"
+}

@@ -1,6 +1,6 @@
 ﻿<Publish>
 	<!--Id must be set in order to update existed mod. it is not required for publishing mod for the first time-->
-	<ModId Value="" />
+	<ModId Value="124304" />
 	<!--Name of the mod to display to players-->
 	<DisplayName Value="Advanced Simulation Speed" />
 	<!--Short description of the mod-->
@@ -21,7 +21,7 @@
 - Provide more simulation speed options such as upto 8x simulation speed.
 - Multiple modes for selecting speed.
 	- Double / Half speed (Double speed past 1x speed and half speed below 1x speed)
-	- Fixed increment (every step goes upto up or down with users choice of increment )
+	- Fixed increment (every step goes upto up or down with users choice of increment)
 	- Display (Displays smooth simulation speed only)
 
 ## Limitations
@@ -34,15 +34,15 @@
         
 	</LongDescription>
 	<!--Thumbnail-->
-	<Thumbnail Value="AdvancedSimSpeed.jpg" />
+	<Thumbnail Value="Properties/ASS.jpg" />
 	<!--Screenshot, can be set multiple times-->
 	<Screenshot Value="Properties/Screenshots/1.png" />
 	<!--Tag, can be set multiple times-->
 	<Tag Value="" />
 	<!--Link to the forum post where the mod can be discussed-->
-	<ForumLink Value="" />
+	<ForumLink Value="https://forum.paradoxplaza.com/forum/threads/advanced-simulation-speed.1869973" />
 	<!--Version of the mod-->
-	<ModVersion Value="1.0" />
+	<ModVersion Value="1.1.0" />
 	<!--Recommended version of the base game to use the mod-->
 	<GameVersion Value="1.3.6*" />
 	<!--Dependency for the mod, can be set multiple times-->
@@ -51,11 +51,11 @@
 	<RequiredDLC Value="" />
 	<!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 	<ChangeLog> 
-# Version 1.0
-- Initial release        
+# Version 1.1.0
+- Added localizations for base game languages
         
 	</ChangeLog>
 	<!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme"-->
-	<ExternalLink Type="" Url="" />
-    <ExternalLink Type="" Url="" />
+	<ExternalLink Type="github" Url="https://github.com/bruceyboy24804/AdvancedSimulationSpeed" />
+    <ExternalLink Type="discord" Url="https://discord.gg/9xkpzA3h" />
 </Publish>

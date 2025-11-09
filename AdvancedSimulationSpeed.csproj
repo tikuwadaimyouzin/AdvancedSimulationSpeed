@@ -73,7 +73,15 @@
         <None Include="$(ModTargetsFile)" Link="Properties\Mod.targets"/>
         <None Remove="UI\src\mods\simSpeedComponent.module.scss.d.ts" />
     </ItemGroup>
-
+    <ItemGroup>
+        <EmbeddedResource Include="Locale.json" />
+        <EmbeddedResource Include="Locale\*.json" />
+        <None Remove="Locale.json" />
+        <None Remove="Locale\*.json" />
+    </ItemGroup>
+    <ItemGroup>
+      <Folder Include="Locale\" />
+    </ItemGroup>
     <ItemGroup>
       <Folder Include="Properties\Screenshots\" />
     </ItemGroup>

@@ -1,4 +1,5 @@
 ﻿using System.Reflection;
+using AdvancedSimulationSpeed.Extensions;
 using AdvancedSimulationSpeed.Systems;
 using Colossal.Logging;
 using Game;
@@ -21,15 +22,20 @@ namespace AdvancedSimulationSpeed
         public void OnLoad(UpdateSystem updateSystem)
         {
             log.Info(nameof(OnLoad));
+            setting = new Setting(this);
+            setting.RegisterInOptionsUI();
+            
+            foreach (var item in new LocaleHelper(modName+".Locale.json").GetAvailableLanguages())
+            {
+                GameManager.instance.localizationManager.AddSource(item.LocaleId, item);
+            }
+            
 
             if (GameManager.instance.modManager.TryGetExecutableAsset(this, out var asset))
                 log.Info($"Current mod asset at {asset.path}");
 
-            setting = new Setting(this);
-            setting.RegisterInOptionsUI();
-            GameManager.instance.localizationManager.AddSource("en-US", new LocaleEN(setting));
-
-
+            
+            
             AssetDatabase.global.LoadSettings(nameof(AdvancedSimulationSpeed), setting, new Setting(this));
             updateSystem.UpdateAt<AdvancedSimSpeedUISystem>(SystemUpdatePhase.UIUpdate);
         }
