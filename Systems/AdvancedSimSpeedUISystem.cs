@@ -2,6 +2,8 @@ using System;
 using AdvancedSimulationSpeed.Extensions;
 using AdvancedSimulationSpeed.Util;
 using Colossal.UI.Binding;
+using Game.SceneFlow;
+using Game.Settings;
 using Game.Simulation;
 using Unity.Mathematics;
 using Type = AdvancedSimulationSpeed.Domain.Type;
@@ -10,11 +12,13 @@ namespace AdvancedSimulationSpeed.Systems
 {
     public partial class AdvancedSimSpeedUISystem : ExtendedUISystemBase
     {
+        
         private IntervalTimer _IntervalTimer;
         private ValueBindingHelper<float> _actualSpeed;
         private ValueBindingHelper<bool> _displayActualSpeed;
         private ValueBindingHelper<bool> _displayOnlyMode;
-
+        private ValueBindingHelper<int> _decimalPlaces;
+        private ValueBindingHelper<bool> _isLegacyUI;
         private SimulationSystem _simulationSystem;
 
         private float SelectedSpeed
@@ -28,7 +32,9 @@ namespace AdvancedSimulationSpeed.Systems
 
         private bool DisplayActualSpeed => Mod.setting.ActualSpeed;
         private bool DisplayOnlyMode => Mod.setting.Type == Type.Display;
-
+        private int DecimalPlaces => Mod.setting.DecimalPlaces;
+        InterfaceSettings _interfaceSettings= SharedSettings.instance.userInterface;
+        
         private void Refresh()
         {
             _IntervalTimer.Trigger();
@@ -37,19 +43,22 @@ namespace AdvancedSimulationSpeed.Systems
         protected override void OnCreate()
         {
             base.OnCreate();
-
+            
             _simulationSystem = World.GetOrCreateSystemManaged<SimulationSystem>();
             Mod.setting.onSettingsApplied += (Game.Settings.Setting setting) =>
             {
                 _displayActualSpeed.Value =(DisplayActualSpeed);
                 _displayOnlyMode.Value = (DisplayOnlyMode);
+                _decimalPlaces.Value = (DecimalPlaces);
             };
             CreateBinding("selectedSpeed", GetSelectedSpeed);
             _displayActualSpeed = CreateBinding("displayActualSpeed", DisplayActualSpeed);
             _displayOnlyMode = CreateBinding("displayOnlyMode", DisplayOnlyMode);
             _actualSpeed = CreateBinding("actualSpeed", GetActualSpeed());
             _IntervalTimer = IntervalTimer.EveryMilliseconds(500, () => _actualSpeed.Value = GetActualSpeed());
-
+            _decimalPlaces = CreateBinding("decimalPlaces", DecimalPlaces);
+            _isLegacyUI = CreateBinding("legacyUI", _interfaceSettings.useLegacyInterface);
+            
             CreateTrigger("refresh", _IntervalTimer.Trigger);
             CreateTrigger<float>("setSpeed", v => SelectedSpeed = v);
             CreateTrigger<float>("selectSpeed", n =>
@@ -78,11 +87,12 @@ namespace AdvancedSimulationSpeed.Systems
 
             Mod.log.Info("UISystem OnCreate Done");
         }
-
+        
 
         protected override void OnUpdate()
         {
             _IntervalTimer.Update(World.Time.DeltaTime);
+            _isLegacyUI.Value = _interfaceSettings.useLegacyInterface;
             base.OnUpdate();
         }
     }

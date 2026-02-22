@@ -31,6 +31,10 @@ namespace AdvancedSimulationSpeed
         [SettingsUISection(mainSection, controlGroup)]
         public bool ActualSpeed { get; set; }
         
+        [SettingsUISection(mainSection, controlGroup)]
+        [SettingsUISlider(min = 1, max = 6, step = 1f, unit = Unit.kInteger)]
+        public int DecimalPlaces { get; set; }
+        
         [SettingsUISection(mainSection, otherGroup)]
         [SettingsUIButton]
         [SettingsUIConfirmation]
@@ -48,6 +52,7 @@ namespace AdvancedSimulationSpeed
             Type = Type.Doubled;
             Step = 2;
             ActualSpeed = true;
+            DecimalPlaces = 3;
         }
         public Setting(IMod mod) : base(mod)
         {

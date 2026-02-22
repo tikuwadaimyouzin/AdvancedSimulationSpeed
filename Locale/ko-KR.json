@@ -10,6 +10,8 @@
   "Options.OPTION_DESCRIPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.Step]": "시뮬레이션 속도의 단계 증분 (유형이 고정인 경우에만 사용)",
   "Options.OPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.ActualSpeed]": "부드러운 속도",
   "Options.OPTION_DESCRIPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.ActualSpeed]": "게임의 부드러운 시뮬레이션 속도 표시",
+  "Options.OPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.DecimalPlaces]": "소수점 자릿수",
+  "Options.OPTION_DESCRIPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.DecimalPlaces]": "부드러운 속도의 소수점 자릿수 표시",
   "Options.OPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.Reset]": "재설정",
   "Options.OPTION_DESCRIPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.Reset]": "기본 설정으로 재설정",
 

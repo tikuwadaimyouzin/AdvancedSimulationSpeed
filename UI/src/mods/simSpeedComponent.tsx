@@ -20,7 +20,8 @@ const selectedSpeed$ = bindValue<number>(mod.id, "selectedSpeed");
 const displayActualSpeed$ = bindValue<boolean>(mod.id, "displayActualSpeed");
 const displayOnlyMode$ = bindValue<boolean>(mod.id, "displayOnlyMode");
 const actualSpeed$ = bindValue<number>(mod.id, "actualSpeed");
-
+const decimalPlaces$ = bindValue<number>(mod.id, "decimalPlaces");
+const legacyUI$ = bindValue<boolean>(mod.id, "legacyUI");
 const selectSpeed = (x: number) => trigger(mod.id, "selectSpeed", x);
 const nextSpeed = selectSpeed.bind(null, 1);
 const prevSpeed = selectSpeed.bind(null, -1);
@@ -35,9 +36,23 @@ export const AdvancedTimeControls: ModuleRegistryExtend =
     const displayOnlyMode = useValue(displayOnlyMode$);
     const displayActualSpeed = useValue(displayActualSpeed$);
     const paused = useValue(time.simulationPaused$);
-
+    const decimalPlaces = useValue(decimalPlaces$);
+    const legacyUI = useValue(legacyUI$);
     selectedSpeed$.subscribe(requestRefresh);
 
+    
+function formatNumber(value: number, decimals: number) {
+  const d =
+    Number.isFinite(decimals) && !Number.isNaN(decimals)
+      ? Math.max(0, Math.min(20, Math.floor(decimals)))
+      : 6;
+  if (!Number.isFinite(value)) return "0";
+  return value.toFixed(d);
+}
+
+const playSrc = "Media/Glyphs/SimulationPlay.svg"
+
+    
     const left = (
       <>
         <Button
@@ -46,9 +61,9 @@ export const AdvancedTimeControls: ModuleRegistryExtend =
           onSelect={prevSpeed}
         >
           <Icon
-            className={styles.icon}
+            className={classNames(styles.icon, {[styles.iconRotated]: !legacyUI})}
             tinted
-            src="coui://uil/Standard/ArrowLeftTriangle.svg"
+            src={legacyUI ? "coui://uil/Standard/ArrowLeftTriangle.svg" : "Media/Glyphs/SimulationPlay.svg"}
           />
         </Button>
         <Divider />
@@ -56,8 +71,11 @@ export const AdvancedTimeControls: ModuleRegistryExtend =
     );
     const center = (
       <div className={styles.centerBox}>
-        <span>{selectedSpeed}x</span>
-        {displayActualSpeed && <span>({actualSpeed.toFixed(6)})</span>}
+          <>
+            <span>{selectedSpeed}x</span>
+            {displayActualSpeed && <span className={styles.fitMode}>({formatNumber(actualSpeed, decimalPlaces)}</span>}
+          </>
+        )
       </div>
     );
     const right = (
@@ -71,7 +89,7 @@ export const AdvancedTimeControls: ModuleRegistryExtend =
           <Icon
             className={styles.icon}
             tinted
-            src="coui://uil/Standard/ArrowRightTriangle.svg"
+            src={legacyUI ? "coui://uil/Standard/ArrowRightTriangle.svg" : "Media/Glyphs/SimulationPlay.svg"}
           />
         </Button>
       </>
@@ -79,7 +97,7 @@ export const AdvancedTimeControls: ModuleRegistryExtend =
     return (
       <>
         <Component {...otherProps}>{children}</Component>
-        <div className={classNames(fieldStyles.field, styles.simSpeedControls, {[styles.paused]: paused})}>
+        <div className={classNames(styles.simSpeedControls, {[fieldStyles.field]: legacyUI, [styles.paused]: paused, [styles.legacy]: legacyUI})}>
           {!displayOnlyMode && left}
           {center}
           {!displayOnlyMode && right}

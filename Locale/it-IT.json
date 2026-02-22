@@ -10,6 +10,8 @@
   "Options.OPTION_DESCRIPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.Step]": "Incremento del passo per la velocità di simulazione (Utilizzato solo se il tipo è fisso)",
   "Options.OPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.ActualSpeed]": "Velocità Fluida",
   "Options.OPTION_DESCRIPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.ActualSpeed]": "Mostra la velocità di simulazione fluida del gioco",
+  "Options.OPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.DecimalPlaces]": "Cifre Decimali",
+  "Options.OPTION_DESCRIPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.DecimalPlaces]": "Mostra il numero di cifre decimali per la velocità fluida",
   "Options.OPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.Reset]": "Ripristina",
   "Options.OPTION_DESCRIPTION[AdvancedSimulationSpeed.AdvancedSimulationSpeed.Mod.Setting.Reset]": "Ripristina le impostazioni predefinite",
 

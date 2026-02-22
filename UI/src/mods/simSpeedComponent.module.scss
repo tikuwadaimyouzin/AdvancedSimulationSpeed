@@ -1,8 +1,32 @@
 .simSpeedControls {
-  --iconHeight: 19rem;
-  --iconWidth: 19rem;
   --iconColor: var(--accentColorNormal);
-  --buttonWidth: 40rem;
+  --buttonWidth: 20rem;
+  --iconHeight: 16rem;
+  --iconWidth: 16rem;
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  width: auto;
+
+  border-top-left-radius: calc(var(--toolbarFieldRadius) + var(--stroke2));
+  border-top-right-radius: calc(var(--toolbarFieldRadius) + var(--stroke2));
+  border-bottom-left-radius: calc(var(--toolbarFieldRadius) + var(--stroke2));
+  border-bottom-right-radius: calc(var(--toolbarFieldRadius) + var(--stroke2));
+
+  transition-property: border-bottom-color, border-left-color, border-right-color, border-top-color;
+  transition-duration: 0.05s, 0.05s, 0.05s, 0.05s;
+  transition-delay: 0s, 0s, 0s, 0s;
+  transition-timing-function: ease, ease, ease, ease;
+
+  color: var(--accentColorLighter);
+  height: calc(1em + 14rem + 2 * var(--stroke2));
+
+  &.legacy {
+    --iconHeight: 19rem;
+    --iconWidth: 19rem;
+    --buttonWidth: 40rem;
+  }
 }
 
 .paused {
@@ -44,17 +68,30 @@
 
 .center-box {
   flex: 1;
-
   display: flex;
   flex-direction: row;
   justify-content: center;
   align-items: center;
   height: 100%;
-
+  width: 80rem;
   background-color: var(--toolbarFieldColor);
+  coh-font-fit-mode: shrink;
+  font-size: 15rem;
 }
 
 .icon {
   height: var(--iconHeight);
   width: var(--iconWidth);
+}
+
+.iconRotated {
+  transform: rotate(180deg);
+}
+
+.legacyText {
+  font-size: 15rem;
+}
+.fitMode{
+  coh-font-fit-mode: shrink;
+  font-size: 15rem;
 }
