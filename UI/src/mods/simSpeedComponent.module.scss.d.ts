@@ -1,11 +1,15 @@
 export type Styles = {
-  "advanced-time-controls": string;
+  simSpeedControls: string;
+  legacy: string;
   button: string;
-  "button--left": string;
-  "button--right": string;
-  "center-box": string;
+  buttonLeft: string;
+  buttonRight: string;
+  centerBox: string;
   content: string;
   icon: string;
+  iconRotated: string;
+  legacyText: string;
+  fitMode: string;
   paused: string;
 };
 
