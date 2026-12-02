@@ -1,4 +1,5 @@
 import { ModuleRegistryExtend } from "cs2/modding";
+import { useEffect } from "react";
 import { useValue, bindValue, trigger } from "cs2/api";
 import { Button, Icon } from "cs2/ui";
 import { time } from "cs2/bindings";
@@ -38,7 +39,10 @@ export const AdvancedTimeControls: ModuleRegistryExtend =
     const paused = useValue(time.simulationPaused$);
     const decimalPlaces = useValue(decimalPlaces$);
     const legacyUI = useValue(legacyUI$);
-    selectedSpeed$.subscribe(requestRefresh);
+    useEffect(() => {
+      const subscription = selectedSpeed$.subscribe(requestRefresh);
+      return () => subscription.dispose();
+    }, []);
 
     
 function formatNumber(value: number, decimals: number) {
@@ -73,9 +77,8 @@ const playSrc = "Media/Glyphs/SimulationPlay.svg"
       <div className={styles.centerBox}>
           <>
             <span>{selectedSpeed}x</span>
-            {displayActualSpeed && <span className={styles.fitMode}>({formatNumber(actualSpeed, decimalPlaces)}</span>}
+            {displayActualSpeed && <span className={styles.fitMode}>({formatNumber(actualSpeed, decimalPlaces)})</span>}
           </>
-        )
       </div>
     );
     const right = (
