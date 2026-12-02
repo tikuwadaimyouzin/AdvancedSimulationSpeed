@@ -12,7 +12,7 @@ namespace AdvancedSimulationSpeed.Util
         public float Duration => _duration;
         public float Elapsed => _elapsed;
         public bool IsRunning => _isRunning;
-        public float Progress => _duration > 0 ? Math.Clamp(_elapsed / _duration, 0, 1) : 0;
+        public float Progress => _duration > 0 ? Math.Min(Math.Max(_elapsed / _duration, 0f), 1f) : 0f;
 
         private IntervalTimer(float duration, Action action)
         {
